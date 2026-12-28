@@ -2,7 +2,7 @@
 
 Free Marina Management playbook skill: give it to Meta Muse, Grok Bot or
 Claude Code and your agent builds it for you: Slip Contracts, Boats,
-Customers, Rates, and more.
+Customers, Slips, and more.
 
 Run your marina end to end: assign slips and storage, take reservations,
 bill boaters and meter utilities, and schedule the boatyard, all in one
@@ -19,10 +19,10 @@ contracts, Billing and payments, Insurance policies, Transient reservations,
 Slips, Rates, Waiting list, Service work orders, Maintenance requests,
 Recurring charges, Utility metering, Incidents, Haul-outs.
 
-Common setup entities: Slip Contracts, Boats, Customers, Rates, Slips,
-Invoices, Payments, Charge Codes, Invoice Lines, Payment Allocations, Tax
-Rates, Insurance Policies, Reservations, Docks, Seasons, Waitlist Entries,
-Work Order Lines, Work Orders, Equipment, Maintenance Requests, Locations,
+Common setup entities: Slip Contracts, Boats, Customers, Slips, Invoices,
+Payments, Charge Codes, Invoice Lines, Payment Allocations, Tax Rates,
+Insurance Policies, Reservations, Docks, Locations, Rates, Seasons, Waitlist
+Entries, Work Order Lines, Work Orders, Equipment, Maintenance Requests,
 Recurring Charges, Meter Readings, Meters, Incidents, Haul-Outs.
 
 Also available in the questionnaire: Contract renewals, Fuel sales, Dry

@@ -4,10 +4,10 @@ description: >-
   Build a free Marina Management module on Semantius. Use for requests to
   build a Marina Management, boat slip, marina reservation or dockage billing
   system, in any wording. Typical entities: Slip Contracts, Boats, Customers,
-  Rates, Slips, Invoices, Payments, Charge Codes, Invoice Lines, Payment
-  Allocations, Tax Rates, Insurance Policies, Reservations, Docks, Seasons,
-  Waitlist Entries, Work Order Lines, Work Orders, Equipment, Maintenance
-  Requests, Locations, Recurring Charges, Meter Readings, Meters, Incidents,
+  Slips, Invoices, Payments, Charge Codes, Invoice Lines, Payment Allocations,
+  Tax Rates, Insurance Policies, Reservations, Docks, Locations, Rates,
+  Seasons, Waitlist Entries, Work Order Lines, Work Orders, Equipment,
+  Maintenance Requests, Recurring Charges, Meter Readings, Meters, Incidents,
   Haul-Outs. Agent-first system of record: entities, relationships, roles,
   permissions, rules and business logic, from a data model driven by metadata.
 ---
@@ -29,16 +29,15 @@ against the user's instance.
 
 **Core:**
 
-- Slip contracts. Entities: Slip Contracts, Boats, Customers, Rates, Slips.
-  Enums: Contract Type.
+- Slip contracts. Entities: Slip Contracts, Boats, Customers, Slips. Enums:
+  Contract Type.
 - Billing and payments. Entities: Invoices, Payments, Charge Codes,
   Customers, Invoice Lines, Payment Allocations, Tax Rates. Enums: Payment
   Method, Payment Terms.
 - Insurance policies. Entities: Insurance Policies, Boats.
-- Transient reservations. Entities: Reservations, Boats, Customers, Rates,
-  Slips.
-- Slips. Entities: Boats, Customers, Docks, Slips. Enums: Boat Type, Shore
-  Power Type, Slip Type.
+- Transient reservations. Entities: Reservations, Boats, Customers, Slips.
+- Slips. Entities: Slips, Boats, Customers, Docks, Locations. Enums: Boat
+  Type, Shore Power Type, Slip Type.
 
 **Common:**
 
@@ -49,8 +48,8 @@ against the user's instance.
   Customers. Enums: Work Order Type.
 - Maintenance requests. Entities: Equipment, Maintenance Requests, Docks,
   Locations. Enums: Maintenance Category.
-- Recurring charges. Entities: Recurring Charges, Charge Codes, Invoice
-  Lines, Invoices, Slip Contracts.
+- Recurring charges. Entities: Recurring Charges, Charge Codes, Slip
+  Contracts.
 - Utility metering. Entities: Meter Readings, Meters, Invoice Lines,
   Invoices, Slips. Enums: Utility Type.
 - Incidents. Entities: Incidents. Enums: Incident Type.
@@ -78,17 +77,15 @@ When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
 - Access cards. Entities: Access Cards.
-- Boat contacts. Entities: Boat Contacts.
 - Dock walks. Entities: Boats, Dock Walk Entries, Dock Walks, Docks,
   Slips.
+- Boat contacts. Entities: Boat Contacts, Boats.
 - Parts inventory. Entities: Locations, Parts, Stock Levels, Stock
   Movements.
 - Technician time. Entities: Employees, Time Entries, Work Orders.
-- Inquiries. Entities: Inquiries, Inquiry Source.
-- Multiple marinas. Entities: Docks, Locations, Rates, Slips.
+- Inquiries. Entities: Inquiries.
 - Launch requests. Entities: Boats, Launch Requests, Storage Spaces.
-- Store and fuel sales. Entities: Customers, Parts, Payments, Sale Items,
-  Store Sales, Tax Rates.
+- Store and fuel sales. Entities: Parts, Sale Items, Sales, Tax Rates.
 - Security deposits. Entities: Payments, Security Deposits, Slip
   Contracts.
 - Contract installments. Entities: Contract Installments, Invoices, Slip
@@ -118,16 +115,14 @@ these entities as the starting point. Reuse the ones the module already has.
 - Discounts. Entities: Discounts.
 - Group reservations. Entities: Group Reservations, Reservations.
 - Permits. Entities: Permits.
-- Register closeouts. Entities: Locations, Payments, Register Closeouts,
-  Store Sales.
-- Slip blocks. Entities: Slip Blocks.
+- Register closeouts. Entities: Payments, Register Closeouts, Sales.
+- Slip blocks. Entities: Slip Blocks, Slips.
 - Warranty claims. Entities: Warranty Claims, Work Orders.
 - Rule violations. Entities: Rule Violations.
 - Boat rentals. Entities: Rental Boats, Rentals.
 - Special orders. Entities: Parts, Special Orders.
-- Storm plans. Entities: Storm Plans.
+- Storm plans. Entities: Boats, Storm Plans.
 - Hazardous waste shipments. Entities: Waste Shipments.
-- Boat co-owners. Entities: Boat Owners, Boats, Customers.
 - Contractor sign-in. Entities: Contractor Visits, Contractors.
 - Rental waivers. Entities: Rentals, Waivers.
 - Boat movements. Entities: Boat Movements.
@@ -138,16 +133,12 @@ these entities as the starting point. Reuse the ones the module already has.
 - Tool checkouts. Entities: Tool Checkouts, Tools.
 - Loyalty program. Entities: Loyalty Memberships, Loyalty Tiers.
 - Contractor certificates. Entities: Contractor Certificates, Contractors.
-- Corrective actions. Entities: Corrective Actions, Incidents, Inspection
-  Findings, Inspections.
+- Corrective actions. Entities: Corrective Actions.
 - Fuel prices. Entities: Fuel Prices.
+- Itemized slip quotes. Entities: Slip Quote Lines, Slip Quotes.
 - Labor rates. Entities: Labor Rates.
-- Slip quote lines. Entities: Slip Quote Lines, Slip Quotes.
-- Storage assignments. Entities: Slip Contracts, Storage Assignments,
-  Storage Spaces.
-- Technicians. Entities: Technicians.
-- Work order jobs. Entities: Work Order Jobs, Work Order Lines, Work
-  Orders.
+- Storage assignments. Entities: Storage Assignments, Storage Spaces.
+- Work order jobs. Entities: Work Order Jobs, Work Orders.
 
 **Related domains:**
 
@@ -166,7 +157,11 @@ to it.
 - Marketing (Customers)
 
 Similar products: DockMaster, Dockwa, Storable Molo, Harbour Assist, Marina
-Master, MarinaOffice, MARINAGO, PacsoftNG.
+Master, MarinaOffice, MARINAGO, PacsoftNG, Scribble Software.
+
+**Notes (modeling facts the build applies):**
+
+- Inspections record the inspector's signature (oil spill prevention law).
 
 **Implementation notes (not part of the build):**
 
@@ -287,8 +282,8 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Access cards, Boat contacts, Dock walks, Parts inventory, Technician time
-   and 50 more. Just ask if you want to see the full list." This is
+   Access cards, Dock walks, Boat contacts, Parts inventory, Technician time
+   and 47 more. Just ask if you want to see the full list." This is
    information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
