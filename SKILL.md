@@ -3,13 +3,13 @@ name: marina-management-playbook
 description: >-
   Build a free Marina Management module on Semantius. Use for requests to
   build a Marina Management, boat slip, marina reservation or dockage billing
-  system, in any wording. Typical entities: Boat, Customer, Slip, Dock,
-  Location, Slip Contract, Invoice, Invoice Line, Payment, Charge Item,
-  Season, Slip Rate, Reservation, Recurring Charge, Boat Insurance Policy, Tax
-  Rate, Payment Allocation, Contract Template, Credit Memo, Work Order, Work
-  Order Job, Waitlist Entry, Renewal Offer. Agent-first system of record:
-  entities, relationships, roles, permissions, rules and business logic, from
-  a data model driven by metadata.
+  system, in any wording. Typical entities: Slip Contracts, Boats, Customers,
+  Rates, Slips, Invoices, Payments, Charge Codes, Invoice Lines, Payment
+  Allocations, Tax Rates, Insurance Policies, Reservations, Docks, Seasons,
+  Waitlist Entries, Work Order Lines, Work Orders, Equipment, Maintenance
+  Requests, Locations, Recurring Charges, Meter Readings, Meters, Incidents,
+  Haul-Outs. Agent-first system of record: entities, relationships, roles,
+  permissions, rules and business logic, from a data model driven by metadata.
 ---
 
 # Marina Management Playbook
@@ -29,46 +29,46 @@ against the user's instance.
 
 **Core:**
 
-- Customers and boats. Entities: Boat, Customer. Enums: Boat Type.
-- Docks and slips. Entities: Slip, Dock, Location. Enums: Slip Type.
-- Slip contracts. Entities: Slip Contract, Boat, Customer, Slip. Enums:
-  Contract Type.
-- Invoices and payments. Entities: Invoice, Invoice Line, Payment, Charge
-  Item, Customer. Enums: Payment Method.
-- Rates by season and boat length. Entities: Season, Slip Rate. Enums: Slip
-  Type.
-- Short-stay reservations. Entities: Reservation, Boat, Customer, Slip.
-- Recurring charges. Entities: Recurring Charge, Charge Item, Invoice,
-  Invoice Line, Slip Contract.
+- Slip contracts. Entities: Slip Contracts, Boats, Customers, Rates, Slips.
+  Enums: Contract Type.
+- Billing and payments. Entities: Invoices, Payments, Charge Codes,
+  Customers, Invoice Lines, Payment Allocations, Tax Rates. Enums: Payment
+  Method, Payment Terms.
+- Insurance policies. Entities: Insurance Policies, Boats.
+- Transient reservations. Entities: Reservations, Boats, Customers, Rates,
+  Slips.
+- Slips. Entities: Boats, Customers, Docks, Slips. Enums: Boat Type, Shore
+  Power Type, Slip Type.
 
 **Common:**
 
-- Boat insurance records. Entities: Boat Insurance Policy, Boat.
-- Sales tax rates. Entities: Charge Item, Invoice, Invoice Line, Tax Rate.
-- One payment for several invoices. Entities: Invoice, Payment, Payment
-  Allocation.
-- Contract templates. Entities: Contract Template, Slip Contract. Enums:
-  Contract Type.
-- Credits and refunds. Entities: Credit Memo, Invoice.
-- Boat service work orders. Entities: Work Order, Boat, Customer, Work Order
-  Job.
-- Slip waitlist. Entities: Waitlist Entry, Customer, Slip. Enums: Slip Type.
-- Contract renewals. Entities: Renewal Offer, Slip Contract.
+- Rates. Entities: Rates, Seasons. Enums: Slip Type.
+- Waiting list. Entities: Waitlist Entries, Boats, Customers. Enums: Slip
+  Type.
+- Service work orders. Entities: Work Order Lines, Work Orders, Boats,
+  Customers. Enums: Work Order Type.
+- Maintenance requests. Entities: Equipment, Maintenance Requests, Docks,
+  Locations. Enums: Maintenance Category.
+- Recurring charges. Entities: Recurring Charges, Charge Codes, Invoice
+  Lines, Invoices, Slip Contracts.
+- Utility metering. Entities: Meter Readings, Meters, Invoice Lines,
+  Invoices, Slips. Enums: Utility Type.
+- Incidents. Entities: Incidents. Enums: Incident Type.
+- Haul-outs. Entities: Haul-Outs, Boats, Equipment.
 
 **Also available:**
 
-- Fuel dock sales. Entities: Fuel Sale. Enums: Fuel Type, Payment Method.
-- Haul-outs and lift schedule. Entities: Boat Lift, Haul-Out, Boat.
-- Metered power and water. Entities: Meter Reading, Utility Meter, Charge
-  Item, Invoice, Invoice Line, Slip.
-- Parts and store stock. Entities: Product, Stock Level, Location, Stock
-  Movement.
-- Slip changes during a contract. Entities: Slip Assignment, Boat, Slip,
-  Slip Contract.
-- Service estimates. Entities: Service Estimate, Service Estimate Line,
-  Boat, Customer, Work Order.
-- Technician hours. Entities: Labor Entry, Employee, Work Order, Work Order
-  Job.
+- Contract renewals. Entities: Renewal Offers, Slip Contracts.
+- Fuel sales. Entities: Fuel Sales. Enums: Fuel Type.
+- Dry storage. Entities: Storage Spaces, Slip Contracts. Enums: Storage
+  Type.
+- Contract templates. Entities: Contract Templates, Slip Contracts. Enums:
+  Contract Type.
+- Inspections. Entities: Inspection Findings, Inspections, Docks. Enums:
+  Inspection Type.
+- Outside contractors. Entities: Contractors.
+- Service estimates. Entities: Estimate Lines, Estimates, Work Orders.
+- Slip assignments. Entities: Slip Assignments, Slip Contracts, Slips.
 
 **On request:**
 
@@ -77,61 +77,77 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Parts used on service work. Entities: Product, Work Order, Work Order
-  Line.
-- Slips held out of use. Entities: Slip, Slip Block.
-- Ship store sales. Entities: Customer, Payment, Product, Sale, Sale Line.
-- Contract payment plans. Entities: Contract Installment, Invoice, Invoice
-  Line, Slip Contract.
-- Boat engines and trailers. Entities: Boat Engine, Boat Trailer.
-- Cash register closeout. Entities: Payment, Register Shift, Sale.
-- Dock walks. Entities: Boat, Dock, Dock Walk, Slip, Slip Check.
-- Purchase orders. Entities: Product, Purchase Order, Purchase Order Line,
-  Supplier.
-- Co-owners and boat contacts. Entities: Boat, Boat Contact, Customer.
-- Gate cards and keys. Entities: Access Credential, Customer.
-- Dock and equipment repairs. Entities: Facility Asset, Location,
-  Maintenance Request.
-- Security deposits. Entities: Security Deposit, Slip Contract.
-- Launch requests for stored boats. Entities: Boat, Launch Request, Slip.
-- Standard service jobs. Entities: Service Job Template, Service Job
-  Template Line, Work Order.
-- Slip inquiries. Entities: Slip Inquiry.
-- Outside contractors. Entities: Contractor.
-- Boater service requests. Entities: Customer, Service Request.
-- Lockers and dock boxes. Entities: Storage Unit, Storage Unit Rental.
-- Renting out slips while holders are away. Entities: Reservation, Slip,
-  Slip Absence, Slip Contract.
-- Signed waivers and marina rules. Entities: Signed Waiver.
-- Stock counts. Entities: Location, Product, Stock Count, Stock Count
-  Line, Stock Level.
-- Technician schedule. Entities: Employee, Technician Assignment, Work
-  Order.
-- Boat rentals. Entities: Customer, Rental Boat, Rental Booking.
-- Slip quotes. Entities: Slip Quote.
-- Incident records. Entities: Incident.
-- Unpaid accounts and boat liens. Entities: Boat, Customer, Invoice, Lien
-  Case, Lien Notice, Payment.
-- Boat departures and returns. Entities: Boat Movement.
-- Club memberships. Entities: Membership, Membership Plan.
-- Contractor insurance certificates. Entities: Contractor, Contractor
-  Insurance Certificate.
-- Dock and equipment safety inspections. Entities: Dock, Facility Asset,
-  Safety Inspection.
-- Fuel tanks and deliveries. Entities: Fuel Delivery, Fuel Sale, Fuel
-  Tank, Tank Reading.
-- Group reservations. Entities: Customer, Group Reservation, Reservation.
-- Planned maintenance. Entities: Facility Asset, Maintenance Plan,
-  Maintenance Request.
-- Pump-outs. Entities: Boat, Pump-Out.
-- Parking permits. Entities: Customer, Parking Permit.
-- Warranty claims. Entities: Warranty Claim, Work Order.
-- Contractor visits. Entities: Boat, Contractor, Contractor Visit.
-- Environmental inspections. Entities: Corrective Action, Environmental
-  Inspection, Fuel Tank, Location, Marina Permit.
-- Hazardous waste shipments. Entities: Waste Shipment.
-- Privately owned slips. Entities: Slip Owner Payout, Slip Ownership.
-- Shop tool checkout. Entities: Employee, Shop Tool, Tool Checkout.
+- Access cards. Entities: Access Cards.
+- Boat contacts. Entities: Boat Contacts.
+- Dock walks. Entities: Boats, Dock Walk Entries, Dock Walks, Docks,
+  Slips.
+- Parts inventory. Entities: Locations, Parts, Stock Levels, Stock
+  Movements.
+- Technician time. Entities: Employees, Time Entries, Work Orders.
+- Inquiries. Entities: Inquiries, Inquiry Source.
+- Multiple marinas. Entities: Docks, Locations, Rates, Slips.
+- Launch requests. Entities: Boats, Launch Requests, Storage Spaces.
+- Store and fuel sales. Entities: Customers, Parts, Payments, Sale Items,
+  Store Sales, Tax Rates.
+- Security deposits. Entities: Payments, Security Deposits, Slip
+  Contracts.
+- Contract installments. Entities: Contract Installments, Invoices, Slip
+  Contracts.
+- Fuel tanks. Entities: Fuel Deliveries, Fuel Sales, Fuel Tanks, Tank
+  Readings, Vendors.
+- Preventive maintenance. Entities: Equipment, Maintenance Requests,
+  Maintenance Schedules.
+- Slip absences. Entities: Slip Absences, Slip Contracts, Slips.
+- Purchase orders. Entities: Parts, Purchase Order Lines, Purchase Orders,
+  Vendors.
+- Service packages. Entities: Job Template Lines, Parts, Service Packages,
+  Work Order Lines, Work Orders.
+- Credit memos. Entities: Credit Memos, Invoices.
+- Engines. Entities: Engines.
+- Pump-outs. Entities: Boats, Pump-Outs.
+- Stock counts. Entities: Parts, Stock Count Lines, Stock Counts, Stock
+  Levels.
+- Liens on boats. Entities: Invoices, Lien Cases, Lien Notices.
+- Parking permits. Entities: Parking Permits, Vehicles.
+- Service requests. Entities: Service Requests.
+- Inspection checklists. Entities: Checklist Answers, Checklist Items,
+  Inspection Checklists, Inspections.
+- Slip quotes. Entities: Slip Quotes.
+- Technician scheduling. Entities: Employees, Work Assignments, Work
+  Orders.
+- Discounts. Entities: Discounts.
+- Group reservations. Entities: Group Reservations, Reservations.
+- Permits. Entities: Permits.
+- Register closeouts. Entities: Locations, Payments, Register Closeouts,
+  Store Sales.
+- Slip blocks. Entities: Slip Blocks.
+- Warranty claims. Entities: Warranty Claims, Work Orders.
+- Rule violations. Entities: Rule Violations.
+- Boat rentals. Entities: Rental Boats, Rentals.
+- Special orders. Entities: Parts, Special Orders.
+- Storm plans. Entities: Storm Plans.
+- Hazardous waste shipments. Entities: Waste Shipments.
+- Boat co-owners. Entities: Boat Owners, Boats, Customers.
+- Contractor sign-in. Entities: Contractor Visits, Contractors.
+- Rental waivers. Entities: Rentals, Waivers.
+- Boat movements. Entities: Boat Movements.
+- Liveaboard permits. Entities: Liveaboard Permits.
+- Ramp passes. Entities: Ramp Passes.
+- Stock transfers. Entities: Locations, Parts, Stock Transfers.
+- Slip rental pool. Entities: Rental Pool Payouts, Slip Owners.
+- Tool checkouts. Entities: Tool Checkouts, Tools.
+- Loyalty program. Entities: Loyalty Memberships, Loyalty Tiers.
+- Contractor certificates. Entities: Contractor Certificates, Contractors.
+- Corrective actions. Entities: Corrective Actions, Incidents, Inspection
+  Findings, Inspections.
+- Fuel prices. Entities: Fuel Prices.
+- Labor rates. Entities: Labor Rates.
+- Slip quote lines. Entities: Slip Quote Lines, Slip Quotes.
+- Storage assignments. Entities: Slip Contracts, Storage Assignments,
+  Storage Spaces.
+- Technicians. Entities: Technicians.
+- Work order jobs. Entities: Work Order Jobs, Work Order Lines, Work
+  Orders.
 
 **Related domains:**
 
@@ -140,24 +156,64 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Accounting (Customer, Employee, Location, Product, Supplier, Tax Rate)
-- Retail point of sale (Customer, Location, Product, Supplier, Tax Rate)
-- Boat sales and brokerage (Customer, Employee, Product, Tax Rate)
-- Boat rental and boat club (Customer)
-- Staff scheduling and payroll (Employee, Location)
-- Commercial property leasing
-- Yacht club membership
-- Lodging and food service
-- Purchasing (Location, Product, Supplier)
-- Marketing and customer relationship management
+- Accounting (Customers, Employees, Locations, Tax Rates, Vendors)
+- Boat sales and brokerage (Customers, Tax Rates, Vendors)
+- Retail and restaurant sales (Customers, Tax Rates, Vendors)
+- Boat rentals and clubs
+- Human resources and payroll (Employees, Locations)
+- Lodging and campgrounds
+- Club membership
+- Marketing (Customers)
 
-Similar products: DockMaster, Dockwa, Harbour Assist, MarinaOffice, Storable
-Molo, Marina Master, PacsoftNG.
+Similar products: DockMaster, Dockwa, Storable Molo, Harbour Assist, Marina
+Master, MarinaOffice, MARINAGO, PacsoftNG.
 
-**Notes (modeling facts the build applies):**
+**Implementation notes (not part of the build):**
 
-- Slip Contract records the signed copy and the signer's consent to sign
-  electronically (electronic signature law).
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Card and bank payments (Invoices, Payments): Charge a customer's card or
+  bank account through a payment processor and bring the result back.
+- Accounting sync (Invoices, Payments): Send invoices and payments to the
+  accounting system.
+- Scheduled contract billing (Invoices, Slip Contracts): Create the
+  invoices for contracts and recurring charges by itself on each billing
+  date.
+- Electronic contract signing (Slip Contracts): Send a contract to the
+  customer to sign online and store the signed copy.
+- Online slip booking (Reservations, Slips): Take reservations from a
+  public booking page or a boating app, with the free slips shown there.
+- Interactive marina map (Boats, Slips): Show docks and slips on a drawn
+  map with the boat in each slip, and move boats on it.
+- Text messages to boaters (Customers): Send customers text messages
+  through a messaging service.
+- Customer portal (Customers, Estimates, Invoices, Launch Requests, Slip
+  Contracts): Let boat owners outside the system see their contracts and
+  invoices, pay, approve estimates and ask for a launch.
+- Late fees (Customers, Invoices): Add a late fee or finance charge to
+  past-due accounts on a set day.
+- Fuel pump connection (Fuel Sales): Take gallons and price from the fuel
+  pump controller into the sale.
+- Gate system connection (Access Cards): Turn gate cards on and off in the
+  gate control system.
+- Parts catalog lookup (Parts): Look up part numbers and descriptions in
+  the manufacturers' electronic catalog.
+- Launch app connection (Boats, Launch Requests): Send boats and storage
+  contracts to a dry stack launch app and take launch requests back.
+- Remote meter reading (Meter Readings): Take readings from networked
+  electric and water meters.
+- Vendor parts catalog import (Parts): Load part numbers and prices from
+  vendors' catalogs.
+- Demand-based prices (Rates, Reservations): Change prices for short stays
+  by itself as the marina fills up.
+- Camera occupancy checks (Slips): Use cameras at the docks to see which
+  slips are occupied.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -231,18 +287,17 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Parts used on service work, Slips held out of use, Ship store sales,
-   Contract payment plans, Boat engines and trailers and 36 more. Just ask
-   if you want to see the full list." This is information, not a question.
+   Access cards, Boat contacts, Dock walks, Parts inventory, Technician time
+   and 50 more. Just ask if you want to see the full list." This is
+   information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Boat insurance records, Sales tax
-   rates, One payment for several invoices, Contract templates, Credits and
-   refunds, Boat service work orders, Slip waitlist, Contract renewals), and
-   apply any feature choices already named in the request. Also available
-   features (Fuel dock sales, Haul-outs and lift schedule, Metered power and
-   water, Parts and store stock, Slip changes during a contract, Service
-   estimates, Technician hours) are included only when the request or
+   core features and the common features (Rates, Waiting list, Service work
+   orders, Maintenance requests, Recurring charges, Utility metering,
+   Incidents, Haul-outs), and apply any feature choices already named in the
+   request. Also available features (Contract renewals, Fuel sales, Dry
+   storage, Contract templates, Inspections, Outside contractors, Service
+   estimates, Slip assignments) are included only when the request or
    questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
@@ -278,3 +333,20 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write
+   `marina-management-automations-requirements.md` with the implementation
+   notes whose entities are all in the module now, in the folder you work
+   in, or hand it to the user as a file when there is none. Leave out every
+   note with an entity that was not built. For each one: what has to happen,
+   the entities it works with, how the work is done by hand until then, and
+   what is to be decided (the tool, the connection, how often). Set nothing
+   up and ask nothing. When no note is left, write no file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.

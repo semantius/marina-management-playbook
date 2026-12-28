@@ -1,12 +1,12 @@
 # Marina Management Playbook
 
 Free Marina Management playbook skill: give it to Meta Muse, Grok Bot or
-Claude Code and your agent builds it for you: Boat, Customer, Slip, Dock,
-and more.
+Claude Code and your agent builds it for you: Slip Contracts, Boats,
+Customers, Rates, and more.
 
 Run your marina end to end: assign slips and storage, take reservations,
-bill boaters and meter utilities, schedule the boatyard, and sell fuel, all
-in one place. Your agent builds it as a module on
+bill boaters and meter utilities, and schedule the boatyard, all in one
+place. Your agent builds it as a module on
 [Semantius](https://www.semantius.com), the agent-first operational
 data platform (free tier, or self-host it and keep your data). No
 per-seat Marina Management license, no vendor lock-in: the
@@ -14,22 +14,20 @@ records, rules and permissions are yours.
 
 ## What you get
 
-A working Marina Management module. The common setup includes Customers and
-boats, Docks and slips, Slip contracts, Invoices and payments, Rates by
-season and boat length, Short-stay reservations, Recurring charges, Boat
-insurance records, Sales tax rates, One payment for several invoices,
-Contract templates, Credits and refunds, Boat service work orders, Slip
-waitlist, Contract renewals.
+A working Marina Management module. The common setup includes Slip
+contracts, Billing and payments, Insurance policies, Transient reservations,
+Slips, Rates, Waiting list, Service work orders, Maintenance requests,
+Recurring charges, Utility metering, Incidents, Haul-outs.
 
-Common setup entities: Boat, Customer, Slip, Dock, Location, Slip Contract,
-Invoice, Invoice Line, Payment, Charge Item, Season, Slip Rate, Reservation,
-Recurring Charge, Boat Insurance Policy, Tax Rate, Payment Allocation,
-Contract Template, Credit Memo, Work Order, Work Order Job, Waitlist Entry,
-Renewal Offer.
+Common setup entities: Slip Contracts, Boats, Customers, Rates, Slips,
+Invoices, Payments, Charge Codes, Invoice Lines, Payment Allocations, Tax
+Rates, Insurance Policies, Reservations, Docks, Seasons, Waitlist Entries,
+Work Order Lines, Work Orders, Equipment, Maintenance Requests, Locations,
+Recurring Charges, Meter Readings, Meters, Incidents, Haul-Outs.
 
-Also available in the questionnaire: Fuel dock sales, Haul-outs and lift
-schedule, Metered power and water, Parts and store stock, Slip changes
-during a contract, Service estimates, Technician hours.
+Also available in the questionnaire: Contract renewals, Fuel sales, Dry
+storage, Contract templates, Inspections, Outside contractors, Service
+estimates, Slip assignments.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

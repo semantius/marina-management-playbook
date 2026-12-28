@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Marina Management";
 const MODULE_SLUG = "marina-management";
-const KEY_ENTITIES: string[] = ["Boat","Customer","Slip","Dock","Location","Slip Contract","Invoice","Invoice Line","Payment","Charge Item","Season","Slip Rate","Reservation","Recurring Charge","Boat Insurance Policy","Tax Rate","Payment Allocation","Contract Template","Credit Memo","Work Order","Work Order Job","Waitlist Entry","Renewal Offer","Fuel Sale","Boat Lift","Haul-Out","Meter Reading","Utility Meter","Product","Stock Level","Stock Movement","Slip Assignment","Service Estimate","Service Estimate Line","Labor Entry","Employee"];
+const KEY_ENTITIES: string[] = ["Slip Contracts","Boats","Customers","Rates","Slips","Invoices","Payments","Charge Codes","Invoice Lines","Payment Allocations","Tax Rates","Insurance Policies","Reservations","Docks","Seasons","Waitlist Entries","Work Order Lines","Work Orders","Equipment","Maintenance Requests","Locations","Recurring Charges","Meter Readings","Meters","Incidents","Haul-Outs","Renewal Offers","Fuel Sales","Storage Spaces","Contract Templates","Inspection Findings","Inspections","Contractors","Estimate Lines","Estimates","Slip Assignments"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {
